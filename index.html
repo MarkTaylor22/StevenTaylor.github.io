@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steven Taylor — Portfolio</title>
+<meta name="description" content="Steven Taylor — Information Management & Systems. Co-Owner of Nomanisan. Product design, AV installation, marketing, and operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14120f;
+    --bg-alt: #1c1916;
+    --bg-card: #1f1c18;
+    --ink: #ede7d8;
+    --ink-soft: #b8b1a1;
+    --ink-mute: #6f6a60;
+    --rule: #2a2722;
+    --rule-soft: #232019;
+    --accent: #d97757;
+    --accent-soft: rgba(217, 119, 87, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', -apple-system, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============== NAV ============== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(20, 18, 15, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: padding 0.4s ease, border-color 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.scrolled {
+    padding: 16px 48px;
+    border-bottom-color: var(--rule);
+  }
+
+  .monogram {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .monogram span { font-weight: 400; color: var(--ink-soft); }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: var(--ink);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-links a.shop-link { color: var(--accent); }
+  .nav-links a.shop-link::after { background: var(--accent); }
+  .nav-links a.shop-link:hover { color: var(--accent); }
+
+  /* ============== LAYOUT ============== */
+  section {
+    padding: 120px 48px;
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--ink-mute);
+  }
+
+  /* ============== HERO ============== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 48px 80px;
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    margin-bottom: 56px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(217, 119, 87, 0.6);
+    animation: pulse 2.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0.5); }
+    70%  { box-shadow: 0 0 0 12px rgba(217, 119, 87, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0); }
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(64px, 11vw, 168px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.15s forwards;
+  }
+
+  h1 .last {
+    color: var(--ink-soft);
+  }
+
+  .hero-tag {
+    margin-top: 56px;
+    max-width: 640px;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.45s forwards;
+  }
+
+  .hero-tag strong {
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 48px;
+    left: 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.9s forwards;
+  }
+
+  .scroll-cue .line {
+    width: 40px;
+    height: 1px;
+    background: var(--ink-mute);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-cue .line::after {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 0;
+    width: 40px;
+    height: 1px;
+    background: var(--ink);
+    animation: slide 2.4s ease-in-out infinite;
+  }
+
+  @keyframes slide {
+    0%   { left: -40px; }
+    50%  { left: 40px; }
+    100% { left: 40px; }
+  }
+
+  /* ============== ABOUT ============== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .about-headline span {
+    color: var(--ink-soft);
+  }
+
+  .about-body {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .about-body p + p { margin-top: 18px; }
+
+  .about-body strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ============== FEATURED PROJECT ============== */
+  .featured {
+    padding: 120px 48px;
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .featured-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .featured-tag::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .featured-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(72px, 13vw, 200px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .featured-role {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 28px);
+    color: var(--ink-soft);
+    margin-bottom: 56px;
+    max-width: 700px;
+    line-height: 1.35;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 72px;
+    align-items: start;
+    margin-bottom: 72px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .featured-desc {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .featured-desc p + p { margin-top: 18px; }
+
+  .featured-desc strong { color: var(--ink); font-weight: 500; }
+
+  .featured-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .meta-item h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .meta-item p {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .shop-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 28px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: transform 0.3s ease, background 0.3s ease;
+    margin-top: 16px;
+    align-self: flex-start;
+  }
+
+  .shop-cta:hover {
+    transform: translateY(-2px);
+    background: #e08866;
+  }
+
+  .shop-cta .arrow { transition: transform 0.3s ease; }
+  .shop-cta:hover .arrow { transform: translateX(4px); }
+
+  /* ============== REVIEWS ============== */
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 36px;
+    border-top: 1px solid var(--rule);
+    padding-top: 48px;
+  }
+
+  .reviews-header h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .reviews-header h3 span { color: var(--ink-soft); }
+
+  .reviews-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .review-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .stars {
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-size: 14px;
+  }
+
+  .review-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    flex-grow: 1;
+  }
+
+  .review-author {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ============== EXPERIENCE ============== */
+  .experience-list {
+    border-top: 1px solid var(--rule);
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr;
+    gap: 48px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--rule);
+    transition: padding 0.4s ease;
+    cursor: default;
+  }
+
+  .role:hover { padding-left: 12px; }
+
+  .role-years {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute);
+    padding-top: 8px;
+  }
+
+  .role-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .role-company {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    color: var(--ink-soft);
+    font-size: 18px;
+    margin-top: 8px;
+    display: block;
+  }
+
+  .role-desc {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.65;
+    padding-top: 6px;
+  }
+
+  /* ============== SKILLS ============== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 56px 80px;
+  }
+
+  .skill-group h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+
+  .skill-group ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+  }
+
+  .skill-group li {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .skill-group li:not(:last-child)::after {
+    content: '·';
+    color: var(--ink-mute);
+    margin: 0 12px;
+  }
+
+  /* ============== EDUCATION ============== */
+  .education-block {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 48px;
+    padding-top: 12px;
+  }
+
+  .education-years {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute);
+    padding-top: 10px;
+  }
+
+  .education-degree {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .education-school {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    color: var(--ink-soft);
+    font-size: 19px;
+    margin-top: 6px;
+  }
+
+  .education-meta {
+    margin-top: 18px;
+    display: flex;
+    gap: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+  }
+
+  /* ============== CONTACT ============== */
+  .contact {
+    padding: 140px 48px 100px;
+    border-top: 1px solid var(--rule);
+    margin-top: 80px;
+  }
+
+  .contact-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(56px, 9vw, 128px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 56px;
+  }
+
+  .contact-headline span {
+    color: var(--accent);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    border-top: 1px solid var(--rule);
+    padding-top: 40px;
+  }
+
+  .contact-item h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .contact-item a, .contact-item p {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.3;
+    transition: color 0.2s ease;
+    display: block;
+  }
+
+  .contact-item a:hover { color: var(--accent); }
+
+  .contact-item .relocation {
+    font-size: 14px;
+    color: var(--ink-mute);
+    font-family: 'Manrope', sans-serif;
+  }
+
+  /* ============== FOOTER ============== */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============== REVEAL ============== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 860px) {
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.08em; }
+
+    section, .hero, .contact, .featured { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 110px; padding-bottom: 60px; }
+    section, .featured { padding-top: 80px; padding-bottom: 80px; }
+    .scroll-cue { left: 24px; bottom: 32px; }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .featured-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .reviews-header {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reviews-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .role {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 32px 0;
+    }
+    .role:hover { padding-left: 0; }
+    .role-years { padding-top: 0; }
+
+    .skills-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skill-group li { font-size: 19px; }
+    .skill-group li:not(:last-child)::after { margin: 0 8px; }
+
+    .education-block {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .contact { padding: 90px 24px 70px; }
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .contact-item a, .contact-item p { font-size: 19px; }
+
+    footer {
+      padding: 24px;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero-meta { gap: 16px; font-size: 11px; }
+    .nav-links { gap: 12px; }
+    .nav-links a:nth-child(3) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="monogram">Steven<span> Taylor</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#featured" class="shop-link">Nomanisan</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-meta">
+    <span><span class="pulse"></span>Open to relocation</span>
+    <span>Blythewood, SC</span>
+    <span>Co-Owner @ Nomanisan</span>
+  </div>
+  <h1>Steven<br><span class="last">Taylor.</span></h1>
+  <p class="hero-tag">Co-Owner of <strong>Nomanisan</strong>, a custom 3D print studio. Working at the intersection of <strong>information systems</strong>, product design, and operations.</p>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid">
+      <h2 class="about-headline reveal">Technical fluency, <span>operational instinct</span>, and a skill for organizational efficiency.</h2>
+    <div class="about-body reveal">
+      <p>I'm an <strong>Information Management & Systems</strong> graduate with a Business Administration minor, bringing together technical skill and on-the-ground execution.</p>
+      <p>My work spans <strong>product design, AV and network installation, marketing, and event coordination</strong> — connecting systems to people across very different environments. I value clear communication, careful craft, organization and efficiency .</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FEATURED PROJECT: NOMANISAN ============== -->
+<section id="featured" class="featured">
+  <div class="featured-tag">02 — Featured Project</div>
+  <h2 class="featured-title reveal">Nomanisan.</h2>
+  <p class="featured-role reveal">Co-Owner, Product Designer & Operations Manager — a 3D print studio I co-founded in 2024.</p>
+
+  <div class="featured-grid">
+    <div class="featured-desc reveal">
+      <p>Nomanisan is a creative studio I <strong>co-own and operate</strong>, designing and producing high-quality custom 3D prints for customers. From <strong>concept to finished product</strong>, every piece passes through our hands.</p>
+      <p>I lead <strong>marketing strategy and e-commerce optimization</strong>, having restructured product pricing in a way that drove a significant and immediate lift in monthly sales. Day to day I split my time between custom production, quality control, and the operational rhythm of a small business — assembly, fulfillment, customer experience, and the safe handling of materials throughout the production lifecycle.</p>
+      <a class="shop-cta" href="https://nomanisan.etsy.com" target="_blank" rel="noopener">
+        Visit the shop
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <aside class="featured-meta reveal">
+      <div class="meta-item">
+        <h4>Role</h4>
+        <p>Co-Owner · Product Designer · Operations Manager</p>
+      </div>
+      <div class="meta-item">
+        <h4>Founded</h4>
+        <p>May 2024</p>
+      </div>
+      <div class="meta-item">
+        <h4>Focus</h4>
+        <p>Custom miniatures, e-commerce, brand operations</p>
+      </div>
+      <div class="meta-item">
+        <h4>Platform</h4>
+        <p>nomanisan.etsy.com</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews-header reveal">
+    <h3>What customers <span>are saying</span>.</h3>
+    <span class="reviews-meta">★★★★★ — From the shop</span>
+  </div>
+
+  <div class="reviews-grid">
+    <article class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The detail on this piece is incredible — even better in person than the photos. Packaging was thoughtful and shipping was quick. Will absolutely order again."</p>
+      <div class="review-author">
+        <span>Sarah M.</span>
+        <span>Verified Buyer</span>
+      </div>
+    </article>
+
+    <article class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Steven was a pleasure to work with on a custom commission. Communicative, patient with my questions, and the final result exceeded what I'd imagined."</p>
+      <div class="review-author">
+        <span>Daniel R.</span>
+        <span>Verified Buyer</span>
+      </div>
+    </article>
+
+    <article class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Beautiful craftsmanship and the quality is unmatched. Easy to tell a real maker is behind this shop. Highly recommend to fellow collectors."</p>
+      <div class="review-author">
+        <span>Jamie K.</span>
+        <span>Verified Buyer</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-label">03 — Work Experience</div>
+  <div class="experience-list">
+
+    <article class="role reveal">
+      <div class="role-years">2024 — Now</div>
+      <div>
+        <h3 class="role-title">Co-Owner, Product Designer, Head of Saftey Regulations & Operations Manager</h3>
+        <span class="role-company">Nomanisan</span>
+      </div>
+      <div class="role-desc">
+        Co-founded a custom miniatures studio. Lead marketing strategy, e-commerce optimization, and pricing — driving a significant lift in monthly sales — while overseeing custom production, quality control, and safe handling of materials. <em>See Featured Project above.</em>
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="role-years">2025 — Now</div>
+      <div>
+        <h3 class="role-title">Technician</h3>
+        <span class="role-company">Palmetto Audio</span>
+      </div>
+      <div class="role-desc">
+        Design and execute residential and commercial AV and network installations — TVs, cameras, audio systems, access points, and structured CAT5/CAT6 cabling — while managing operations, customer invoicing, payroll, and client consulting.
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="role-years">2024 — 2025</div>
+      <div>
+        <h3 class="role-title">Merchandising Associate</h3>
+        <span class="role-company">Sam's Club</span>
+      </div>
+      <div class="role-desc">
+        Delivered customer service in a high-volume retail environment — product guidance, membership promotion, and issue resolution. Conducted inventory audits and maintained store-wide operational standards through stocking, zone management, and safety procedures including forklift spotting.
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="role-years">2023 — 2024</div>
+      <div>
+        <h3 class="role-title">Building Service Special Events Technician</h3>
+        <span class="role-company">State of South Carolina</span>
+      </div>
+      <div class="role-desc">
+        Coordinated state events end-to-end, working directly with clients to realize their vision while keeping third-party contractor relationships on schedule and on spec.
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="role-years">2017 — 2018</div>
+      <div>
+        <h3 class="role-title">Media & Marketing Intern</h3>
+        <span class="role-company">AFN Wiesbaden — American Forces Network</span>
+      </div>
+      <div class="role-desc">
+        Conceived and produced advertising campaigns that drove a measurable increase in Joint Outpatient Experience Survey participation. Built creative assets in Adobe Creative Suite alongside a collaborative broadcast team.
+      </div>
+    </article>
+
+    <article class="role reveal">
+      <div class="role-years">2016 — 2017</div>
+      <div>
+        <h3 class="role-title">Service Worker</h3>
+        <span class="role-company">U.S. Army MWR — Wiesbaden, Germany</span>
+      </div>
+      <div class="role-desc">
+        Planned and catered high-profile events for senior military leadership — including garrison Generals, USAREUR Commanding Generals, and government officials from across Europe. Managed the full event lifecycle from setup through breakdown alongside daily operations, inventory, and facility maintenance.
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">04 — Capabilities</div>
+  <div class="skills-grid">
+
+    <div class="skill-group reveal">
+      <h3>Technical Tools</h3>
+      <ul>
+        <li>Microsoft Office</li>
+        <li>Adobe Creative Suite</li>
+        <li>MySQL / SQL</li>
+        <li>Oracle</li>
+        <li>QuickBooks</li>
+        <li>Microsoft Project</li>
+      </ul>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Data & Analysis</h3>
+      <ul>
+        <li>Data Visualization</li>
+        <li>PivotTables</li>
+        <li>UX / UI Design</li>
+        <li>AI Tools</li>
+      </ul>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>IT & Networking</h3>
+      <ul>
+        <li>Hardware Troubleshooting</li>
+        <li>CAT5 / CAT6 Cabling</li>
+        <li>Wi-Fi Configuration</li>
+        <li>AV Systems</li>
+      </ul>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Business & Operations</h3>
+      <ul>
+        <li>Project Management</li>
+        <li>Events Management</li>
+        <li>Team Development</li>
+        <li>Pricing Strategy</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-label">05 — Education</div>
+  <div class="education-block reveal">
+    <div class="education-years">2020 — 2023</div>
+    <div>
+      <h3 class="education-degree">B.A. in Information Management & Systems</h3>
+      <div class="education-school">University of South Carolina Upstate — Minor in Business Administration</div>
+      <div class="education-meta">
+        <span>Six Sigma White Belt</span>
+        <span>Palmetto College Online</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="contact-headline">Reach <span>out</span>.</h2>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <h4>Email</h4>
+      <a href="mailto:stevenmtaylor.inbox@gmail.com">stevenmtaylor.inbox@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <h4>Phone</h4>
+      <a href="tel:+18039205542">803.920.5542</a>
+    </div>
+    <div class="contact-item">
+      <h4>Based in</h4>
+      <p>Blythewood, SC<br><span class="relocation">— Open to relocation</span></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© Steven Taylor — 2026</span>
+  <span>Designed & built with care</span>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 24) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
